@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <Appenders>
+        <Console name="console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d %5p [%c] %m%n" />
+        </Console>
+    </Appenders>
+    
+    <!-- jdbc 코드로 프로그램한 경우는 "java.sql" 을 사용 -->
+    <!-- mybatis, ibatis로 프로그램한 경우는 "jdbc.sqlonly" 을 사용 -->
+    <Loggers>
+        <Logger name="java.sql" level="DEBUG" additivity="false">
+            <AppenderRef ref="console" />
+        </Logger>        
+
+	<!-- <property name="driverClassName" value="net.sf.log4jdbc.DriverSpy"/> -->       
+		<Logger name="jdbc.sqlonly" level="WARN" additivity="false">
+			<AppenderRef ref="console" />		
+		</Logger>
+		<Logger name="jdbc.audit" level="WARN" additivity="false">
+			<AppenderRef ref="console" />		
+		</Logger>
+        <Logger name="jdbc.resultset" level="WARN" additivity="false">
+        	<AppenderRef ref="console" />
+        </Logger>
+        <Logger name="jdbc.connection" level="WARN" additivity="false">
+        	<AppenderRef ref="console" />
+        </Logger>
+<!--           log SQL with timing information, post execution -->
+<!--           SQL문과 해당 SQL을 실행시키는데 수행된 시간정보(milliseconds)를 포함 -->
+        <Logger name="jdbc.sqltiming" level="DEBUG" additivity="false">        
+            <AppenderRef ref="console" />
+        </Logger>                
+        
+        <Logger name="egovframework" level="ERROR" additivity="false">
+            <AppenderRef ref="console" />
+        </Logger>
+
+        <Logger name="org.springframework" level="ERROR" additivity="false">        
+            <AppenderRef ref="console" />
+        </Logger>
+
+	<!-- 기본이 Root level을 따라간다. 세부 로그설정을 하면 세부 설정이 우선순위 높다 -->
+        <Root level="INFO">        
+            <AppenderRef ref="console" />
+        </Root>
+    </Loggers>
+</Configuration>
